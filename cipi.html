@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+	<title>valentine</title>
+	
+	<style>
+	    body {
+		    background-color: #ffe6ec;
+            text-align: center;
+            margin-top: 200px;
+            font-family: Arial, sans-serif;
+        }
+
+   
+        button {
+            padding: 18px 30px;
+            font-size: 20px;
+            border-radius: 14px;
+            border: none;
+            margin: 35px;
+			cursor: pointer;
+        }
+
+        #yes {
+            background-color: #ff4d8d;
+            color: white;
+        }
+
+        #no {
+            background-color: #f1b5c8;
+        }
+		
+		#yes, #no {
+		    transition: transform 0.3s;
+			transform-origin: center;
+		}
+		
+		.heart {
+		    position: absolute;
+			font-size: 16px;
+			color: red;
+			animation: floatUp 1s ease-out forwards;
+		}
+		
+	    @keyframes floatUp { 
+		    0% { transform: translateY(0) scale(1); opacity: 1; }
+			100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
+		}
+    </style>		
+	    
+</head>
+<body>
+
+<h1>Will you be my valentine?💕</h1>
+
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYzc3MmoxMWlqYWZsbDh2a2F2NmJzMjd0OWplMWRmdnA1N2g4dnlwNiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/qFmdpUKAFZ6rMobzzu/giphy.gif"
+     alt="cute cat"
+	 width="350"
+	 style="position:absolute; top:180px; left:130px;" />
+
+<button id="yes">YES</button>
+<button id="no">NO</button>
+
+<script>
+    let noMessage = [
+	    "u sure poopsi?🤨",
+		"think again stinky👀",
+		"last chance",
+		"be fr😒",
+		"ok meanie...",
+		"bye!!"
+	];
+	let index = 0;
+	let noScale = 1;
+	
+	const noBtn = document.getElementById("no");
+	
+	noBtn.onclick = function() {
+	    noBtn.textContent = noMessage[index];
+		index = (index + 1) % noMessage.length;
+		
+		noScale -= 0.1;
+		noBtn.style.transform = "scale(" + noScale + ")";
+		
+		yesScale += 0.3;
+		yesBtn.style.transform = "scale(" +yesScale +")";
+	}
+	
+		
+	const yesBtn = document.getElementById("yes");
+	let yesScale = 1;
+	
+	yesBtn.onclick = function () {
+	    yesScale += 0.1;
+		yesBtn.style.transform = "scale(" +yesScale + ")";
+		
+		const heart = document.createElement("span");
+		heart.classList.add("heart");
+		heart.textContent = "❤️";
+		 
+		const rect = yesBtn.getBoundingClientRect();
+		heart.style.left = (rect.left + rect.width / 2-8) + "px";
+		heart.style.top = (rect.top - 20) + "px";
+		
+		document.body.appendChild(heart);
+		
+		setTimeout(() => {
+		    heart.remove();
+		}, 1000);
+		
+	};
+</script>
+
+
+</body>
+</html>
+
